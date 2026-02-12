@@ -1,202 +1,953 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valentine?</title>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my Valentine? 💘</title>
   <style>
     :root{
-      --bg: #f6c1cf;
-      --card: #f3f3f3;
-      --yes: #e61f6b;
-      --no: #d9d9d9;
-      --shadow: 0 14px 35px rgba(0,0,0,.18);
+      --bg1:#fff5f8;
+      --bg2:#ffe8f1;
+      --ink:#2b2b2b;
+      --muted:#6b6b6b;
+      --pink:#ff4d8d;
+      --pink2:#ff8bb5;
+      --card:#ffffffcc;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+      --border: 1px solid rgba(255,77,141,.18);
+      --max: 980px;
     }
-
-    * { box-sizing: border-box; }
-
+    *{box-sizing:border-box}
     body{
       margin:0;
-      height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background: var(--bg);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 30% 10%, var(--bg2), transparent 70%),
+        radial-gradient(900px 600px at 80% 30%, #fff2f7, transparent 70%),
+        linear-gradient(180deg, var(--bg1), #fff 60%);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
       overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      font-size:14px;
+      opacity:.35;
+      filter: blur(.2px);
+      animation: floatUp linear forwards;
+      transform: translate3d(0,0,0);
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(20px); opacity:0 }
+      10%{ opacity:.45 }
+      to{ transform: translateY(-120vh); opacity:0 }
     }
 
-    .card{
-      width: min(720px, 92vw);
-      height: min(420px, 70vh);
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding: 28px;
-      position: relative;
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:var(--max);
+      margin:0 auto;
+      padding:28px 18px 80px;
     }
 
-    .inner{
-      width: 100%;
-      max-width: 620px;
+    .topnote{
       text-align:center;
-      position: relative;
+      color:var(--muted);
+      font-size:12.5px;
+      letter-spacing:.2px;
+      margin:4px 0 18px;
     }
 
-    .icon{
-      width: 86px;
-      margin: 0 auto 18px;
+    .hero{
+      background:var(--card);
+      border:var(--border);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding:26px 18px 22px;
+      text-align:center;
+      backdrop-filter: blur(10px);
     }
-
     h1{
-      margin: 0 0 26px;
-      font-size: clamp(22px, 3.6vw, 34px);
-      font-weight: 800;
-      color: #111;
+      margin:6px 0 8px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height:1.05;
+      color:var(--pink);
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 auto 18px;
+      color:var(--muted);
+      max-width: 56ch;
+      font-size: 13.5px;
     }
 
-    .actions{
-      position: relative;
-      height: 90px;
+    .btnRow{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin: 14px 0 8px;
+      position:relative;
+    }
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      box-shadow: 0 10px 20px rgba(255,77,141,.18);
+      user-select:none;
+    }
+    button:active{transform: translateY(1px) scale(.99)}
+    .yes{
+      background: linear-gradient(180deg, var(--pink2), var(--pink));
+      color:#fff;
+      min-width: 180px;
+      font-size: 15px;
+    }
+    .no{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      color:#444;
+      min-width: 110px;
+      position:relative;
+    }
+    .no[disabled]{opacity:.55; cursor:not-allowed; transform:none}
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+
+    .afterYes{
+      display:none;
+      margin-top:16px;
+      padding:16px 16px 12px;
+      border-radius:18px;
+      border: 1px dashed rgba(255,77,141,.35);
+      background: #fff7fb;
+      max-width: 720px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .afterYes h2{
+      margin:0 0 6px;
+      color:#1f1f1f;
+      font-size: 18px;
+    }
+    .afterYes p{
+      margin:0 0 10px;
+      color:#555;
+      font-size: 13.5px;
+      line-height:1.5;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      padding:8px 12px;
+      border-radius:999px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.05);
+      font-weight:700;
+      color:#333;
+      font-size: 12.5px;
+    }
+
+    .section{
+      margin-top: 18px;
+      background:var(--card);
+      border:var(--border);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding: 18px 14px;
+      backdrop-filter: blur(10px);
+    }
+    .section h3{
+      margin: 2px 8px 14px;
+      color:var(--pink);
+      font-size: 18px;
       display:flex;
       align-items:center;
+      gap:8px;
+    }
+
+    /* Accordion */
+    .acc{
+      display:grid;
+      gap:10px;
+      padding: 0 6px 8px;
+    }
+    details{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+    }
+    summary{
+      cursor:pointer;
+      padding: 12px 14px;
+      font-weight:800;
+      color:#333;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary .tag{
+      font-weight:900;
+      color:var(--pink);
+      background: #fff0f6;
+      border:1px solid rgba(255,77,141,.22);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size: 11px;
+      white-space:nowrap;
+    }
+    details .content{
+      padding: 0 14px 14px;
+      color:#555;
+      line-height:1.55;
+      font-size: 13.5px;
+    }
+
+    /* Envelope */
+    .envelopeWrap{
+      display:grid;
+      place-items:center;
+      padding: 8px 0 2px;
+    }
+    .envelope{
+      width:min(520px, 100%);
+      border-radius: 22px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 14px 30px rgba(0,0,0,.08);
+      overflow:hidden;
+      position:relative;
+    }
+    .envTop{
+      background: linear-gradient(180deg, #fff0f6, #ffffff);
+      padding: 14px 14px 0;
+      text-align:center;
+    }
+    .envIcon{
+      width: 100%;
+      height: 132px;
+      display:grid;
+      place-items:center;
+    }
+    .envIcon .mail{
+      width: 210px;
+      height: 120px;
+      position:relative;
+      transform: translateY(2px);
+    }
+    .mail .base{
+      position:absolute; inset:0;
+      border-radius: 18px;
+      background: #fff;
+      border: 2px solid rgba(255,77,141,.22);
+    }
+    .mail .flap{
+      position:absolute; left:0; right:0; top:-2px;
+      height: 64px;
+      background: linear-gradient(180deg, #ffd5e6, #fff);
+      border-bottom: 2px solid rgba(255,77,141,.18);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .5s ease;
+    }
+    .mail .heartSeal{
+      position:absolute;
+      left:50%; top:58%;
+      transform: translate(-50%,-50%);
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--pink2), var(--pink));
+      display:grid; place-items:center;
+      color:#fff;
+      box-shadow: 0 12px 20px rgba(255,77,141,.25);
+      font-size: 18px;
+    }
+    .envBody{
+      padding: 14px;
+      border-top: 1px dashed rgba(255,77,141,.35);
+    }
+    .note{
+      background:#fff7fb;
+      border:1px solid rgba(255,77,141,.18);
+      border-radius: 18px;
+      padding: 12px 12px;
+      color:#444;
+      line-height:1.6;
+      font-size: 13.5px;
+      display:none;
+    }
+    .envActions{
+      display:flex;
       justify-content:center;
-      gap: 80px;
+      gap:10px;
+      padding: 12px 0 16px;
+    }
+    .smallBtn{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      padding: 10px 14px;
+      font-weight:800;
+      border-radius:999px;
     }
 
-    button{
-      border: none;
-      cursor: pointer;
-      font-weight: 700;
-      user-select: none;
+    /* Memories grid */
+    .grid{
+      display:grid;
+      gap:10px;
+      padding: 0 6px 8px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 720px){
+      .grid{grid-template-columns: repeat(2, 1fr);}
+    }
+    .mem{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      cursor:pointer;
+      transition: transform .12s ease;
+      min-height: 120px;
+      position:relative;
+    }
+    .mem:hover{transform: translateY(-1px)}
+    .mem img{
+      width:100%;
+      height: 140px;
+      object-fit:cover;
+      display:block;
+      background:#f2f2f2;
+    }
+    .mem .cap{
+      padding: 10px 10px 12px;
+      font-size: 12.5px;
+      color:#444;
+      font-weight:800;
     }
 
-    #yes{
-      background: var(--yes);
-      color: white;
-      padding: 18px 54px;
-      font-size: 22px;
-      border-radius: 999px;
-      box-shadow: 0 10px 20px rgba(230,31,107,.25);
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.45);
+      display:none;
+      place-items:center;
+      padding: 18px;
+      z-index:999;
+    }
+    .modalCard{
+      width:min(860px, 100%);
+      background:#fff;
+      border-radius: 22px;
+      overflow:hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      border:1px solid rgba(255,77,141,.2);
+    }
+    .modalTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 10px 12px;
+      background: #fff0f6;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .modalTop b{color:#333}
+    .x{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.10);
+      width:36px; height:36px;
+      border-radius:999px;
+      display:grid; place-items:center;
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+      font-weight:900;
+    }
+    .modalImg{
+      width:100%;
+      max-height: 70vh;
+      object-fit:contain;
+      background:#111;
+      display:block;
     }
 
-    #no{
-      position: absolute;
-      background: var(--no);
-      color: #222;
-      padding: 10px 22px;
-      font-size: 13px;
-      border-radius: 999px;
-      left: 62%;
-      top: 20px;
-      box-shadow: 0 8px 18px rgba(0,0,0,.08);
+    /* Tiles */
+    .tiles{
+      display:grid;
+      gap:10px;
+      padding: 0 6px 8px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 860px){
+      .tiles{grid-template-columns: repeat(2, 1fr);}
+    }
+    .tile{
+      background: linear-gradient(180deg, #fff, #fff0f6);
+      border:1px solid rgba(255,77,141,.18);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 18px rgba(255,77,141,.10);
+      font-weight:800;
+      color:#444;
+      min-height: 86px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+    }
+    .tile small{
+      color:#777;
+      font-weight:700;
+      line-height:1.4;
     }
 
-    .hint{
+    /* Surprises */
+    .surprises{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      padding: 0 6px 8px;
+      align-items:flex-start;
+    }
+    .surpriseBtn{
+      background: linear-gradient(180deg, #ffe1ee, #ffffff);
+      border:1px solid rgba(255,77,141,.22);
+      box-shadow: 0 10px 18px rgba(255,77,141,.10);
+      font-weight:900;
+      padding: 10px 14px;
+    }
+    .reveal{
+      width:100%;
+      margin-top: 8px;
+      display:none;
+      padding: 12px;
+      border-radius: 16px;
+      background:#fff7fb;
+      border: 1px dashed rgba(255,77,141,.35);
+      color:#444;
+      line-height:1.6;
+      font-weight:800;
+    }
+
+    /* Footer */
+    .footer{
+      text-align:center;
+      color:#777;
+      font-size:12px;
       margin-top: 18px;
-      font-size: 12px;
-      color: rgba(0,0,0,.55);
+      padding: 10px 0 0;
+    }
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,77,141,.25), transparent);
+      margin: 14px 0;
     }
 
-    .success{
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ff4d6d, #ff758f);
-      color: white;
-      text-align: center;
+    /* Little “toast” */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 16px 34px rgba(0,0,0,.12);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight:900;
+      color:#333;
+      display:none;
+      z-index: 1000;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .success h2{
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
+.locked {
+  display: none;
+}
+
   </style>
 </head>
 
 <body>
+  <div class="hearts" id="hearts"></div>
 
-  <div class="card">
-    <div class="inner">
+  <div class="wrap">
+    <div class="topnote">Official invite from your long-distance boyfriend 💌</div>
 
-      <!-- Cat + heart icon -->
-      <svg class="icon" viewBox="0 0 120 120">
-        <path d="M88 25c-8 0-14 6-14 14 0 15 18 18 18 35 0-17 18-20 18-35 0-8-6-14-14-14-5 0-8 2-10 5-2-3-5-5-10-5z"
-              fill="#e61f6b"/>
-        <circle cx="55" cy="62" r="34" fill="#e8a56a"/>
-        <path d="M33 40 44 26 52 44Z" fill="#d59057"/>
-        <path d="M77 40 66 26 58 44Z" fill="#d59057"/>
-        <circle cx="44" cy="63" r="4.6" fill="#111"/>
-        <circle cx="66" cy="63" r="4.6" fill="#111"/>
-        <path d="M55 70c4 0 7 3 0 9-7-6-4-9 0-9z" fill="#ff5b7f"/>
-      </svg>
+    <div class="hero" id="hero">
+      <h1>Will you be my Valentine? 💘</h1>
+      <p class="sub">
+        Hey <b id="herNameInline">Babu</b> — I made this little page for you.
+        One click and you’re basically stuck with me forever 😌
+      </p>
 
-      <h1>Jyoti will you be my valentine?</h1>
-
-      <div class="actions" id="actions">
-        <button id="yes">Yes</button>
-        <button id="no">No</button>
+      <div class="btnRow" id="btnZone">
+        <button class="yes" id="yesBtn">YES! 💞</button>
+        <button class="no" id="noBtn">No 🥲</button>
       </div>
 
-      <div class="hint">“No” seems a bit shy 😈</div>
+      <div class="tiny" id="tinyStatus">Tip: try clicking “No” if you want to test your luck.</div>
+
+      <div class="afterYes" id="afterYes">
+        <h2>Good choice baby 😘</h2>
+        <p>
+          You just unlocked unlimited hugs, kisses, and cuddles.
+          Now you’re stuck with me forever ∞
+        </p>
+        <span class="pill">Scroll for surprises ↓</span>
+      </div>
+    </div>
+
+    <div id="lockedContent" class="locked">
+    <!-- Date Ideas -->
+    <div class="section">
+      <h3>Our Virtual Date Ideas 🧸</h3>
+      <div class="acc">
+        <details open>
+          <summary>
+            Online Class Together
+<br>
+  <small>🗓 15 Feb • ⏰ 3:00 PM (Your Time) / 9:30 AM (My Time)</small>
+          </summary>
+          <div class="content">
+            We’ll do a cozy “study date” where we learn automation tools & Selenium together (screenshare + tiny challenges). We can start with 25 minutes learning + 5 minute break (snack/water check) and repeat once. Then we end with a fun mini-build: you give me a small task (like finding an element, clicking a button, or filling a form) and I try to solve it while you coach me. And yes — you can also teach me new vocab 🫶
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Movie night + synced snacks 🎬
+<br>
+  <small>🗓 14 Feb • ⏰ 9:00 PM (Your Time) / 3:30 PM (My Time)</small>
+          </summary>
+          <div class="content">
+We’ll pick one movie and press play at the same time (screen share or “3…2…1…play!”). Snacks are mandatory — popcorn, chocolate, or whatever you’re craving. Extra rules: we each bring one “mystery snack” and reveal it on camera, and we do a quick mid-movie pause to rate the movie so far (plot / characters / vibes out of 10). Commentary is encouraged, but if it’s a serious scene… we whisper like we’re in a cinema 😌.          </div>
+        </details>
+
+        <details>
+          <summary>
+            Mini quiz night (you vs. me) 🧠
+<br>
+  <small>🗓 14 Feb • ⏰ 8:30 PM (Your Time) / 3:00 PM (My Time)</small>
+
+          </summary>
+          <div class="content">
+10 questions each: “How well do you know me?” (mix of cute + funny + slightly deep). We’ll take turns asking 5 each, keep score, and allow ONE dramatic “final answer” moment each. Loser sends a cute voice note + 1 compliment. Winner gets to choose: (1) next date theme, or (2) one tiny request (like “send me your cutest selfie” or “write me a 3-line goodnight message”) — nothing mean, only sweet 😄.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            “Plan the Future” Night 
+<br>
+  <small>🗓 15 Feb • ⏰ 8:30 PM (Your Time) / 3:00 PM (My Time)</small>
+          </summary>
+          <div class="content">
+We’ll do a “future us” date where we build our little plan together — no pressure, just exciting. Step 1: pick a vibe (cozy, adventurous, luxury, chaotic-fun). Step 2: choose 3 things we want to do together next year (one easy, one medium, one big). Step 3: make a short bucket list: places, foods, date ideas, and tiny traditions (like a Friday voice note, or a monthly photo dump). Then we end with the best part: each of us says one thing we’re most excited to experience with the other 🥺.
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Secret Note -->
+    <div class="section">
+      <h3>A Secret Note For You 💌</h3>
+      <div class="envelopeWrap">
+        <div class="envelope">
+          <div class="envTop">
+            <div class="envIcon">
+              <div class="mail" id="mail">
+                <div class="base"></div>
+                <div class="flap" id="flap"></div>
+                <div class="heartSeal">❤</div>
+              </div>
+            </div>
+            <div class="tiny">Click to open the envelope 👇</div>
+          </div>
+
+          <div class="envBody">
+            <div class="envActions">
+              <button class="smallBtn" id="openNoteBtn">Open note 💗</button>
+              <button class="smallBtn" id="closeNoteBtn">Close</button>
+            </div>
+
+            <div class="note" id="note">
+              <b>To my favorite human,</b><br><br>
+              I love the way you exist in my life — in the calm, in the chaos, in the laughter, in the softness… in everything.
+              <br><br>
+	      You truly are the light in my life — “Jyoti” — just like your name, you brighten even my darkest days. Your cute smile makes my day, every single day. I start my mornings by looking at your pictures, and somehow that alone gives me strength and peace.
+                            <br><br>
+I may not be able to hold you or love you physically right now, but please know this — distance has never made you feel far. Even when we’re apart, you still feel close. You are in my thoughts, in my routines, in my heart.
+              <br><br>
+If you ever doubt it, even for a second:
+<br>I’m proud of you.
+<br>I choose you.
+<br>And I’m not going anywhere.
+              <br><br>
+              Always yours,<br>
+              <span id="yourNameInline">Your Boyfriend</span> 💞
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memories -->
+    <div class="section">
+      <h3>Our Favorite Memories 📸</h3>
+      <div class="tiny" style="margin:0 8px 10px;">Click a memory to view it bigger.</div>
+
+      <div class="grid" id="memGrid">
+        <!-- Replace src with your own photos. -->
+        <div class="mem" data-title="That one perfect day 🌸" data-src="imageOne.jpeg">
+          <img alt="memory 1" src="imageOne.jpeg">
+          <div class="cap">That one perfect day 🌸</div>
+        </div>
+
+        <div class="mem" data-title="Your smile >>> 😴" data-src="imageTwo.jpeg">
+          <img alt="memory 2" src="imageTwo.jpeg">
+          <div class="cap">Your smile &gt;&gt;&gt; 😴</div>
+        </div>
+
+        <div class="mem" data-title="Us - Together Forever ✨" data-src="imageThree.jpeg">
+          <img alt="memory 3" src="imageThree.jpeg">
+          <div class="cap">Us - Together Forever ✨</div>
+        </div>
+
+        <div class="mem" data-title="The cozy vibes 🧸" data-src="imageFour.jpeg">
+          <img alt="memory 4" src="imageFour.jpeg">
+          <div class="cap">The cozy vibes 🧸</div>
+        </div>
+
+        <div class="mem" data-title="Our silly era 🤭" data-src="imageFive.jpeg">
+          <img alt="memory 5" src="imageFive.jpeg">
+          <div class="cap">Our silly era 🤭</div>
+        </div>
+
+        <div class="mem" data-title="More of this, always 💞" data-src="imageSix.jpeg">
+          <img alt="memory 6" src="imageSix.jpeg">
+          <div class="cap">More of this, always 💞</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soundtrack -->
+    <div class="section">
+      <h3>Our Soundtrack 🎵</h3>
+      <div class="tiny" style="margin:0 8px 10px;">
+        Songs that make me think of you (aka I can't listen to thease without smiling like an idiot)
+      </div>
+      <div style="padding:0 6px 8px;">
+        <iframe
+          style="border-radius:16px; width:100%; height: 152px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 18px rgba(0,0,0,.06);"
+          src="https://open.spotify.com/embed/track/69Qzz3yyQSsA0T95jLDoPL?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+ 	<iframe
+          style="border-radius:16px; width:100%; height: 152px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 18px rgba(0,0,0,.06);"
+          src="https://open.spotify.com/embed/track/7Am5lBw3FJvFzYplAtgFrg?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+	<iframe
+          style="border-radius:16px; width:100%; height: 152px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 18px rgba(0,0,0,.06);"
+          src="https://open.spotify.com/embed/track/12XbZUUepaddjOpxgIWOgd?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+	<iframe
+          style="border-radius:16px; width:100%; height: 152px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 18px rgba(0,0,0,.06);"
+          src="https://open.spotify.com/embed/track/72EW32eRMEnrHY4ZJf2Z96?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+	<iframe
+          style="border-radius:16px; width:100%; height: 152px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 10px 18px rgba(0,0,0,.06);"
+          src="https://open.spotify.com/embed/track/6qqrTXSdwiJaq8SO0X2lSe?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+
+      </div>
+    </div>
+
+    <!-- Things I Love -->
+    <div class="section">
+      <h3>Things I Love About You 🩷</h3>
+      <div class="tiles" id="loveTiles">
+<div class="tile">Your laugh <small>It makes me happy instantly. When you laugh, my whole mood changes. I can never stay serious around it.</small></div>
+        <div class="tile">Your kindness <small>You are naturally kind. You make people feel safe and understood. That is something very rare.</small></div>
+        <div class="tile">Your brain <small>I love the way you think. The way you show your thoughts through your art is beautiful and unique.</small></div>        <div class="tile">Your vibe <small>Soft + savage. Perfect combo.</small></div>
+<div class="tile">Your eyes <small>Your eyes are small, but I love them so much. They are warm, cute, and full of emotion. I get lost in them every time.</small></div>
+<div class="tile">Your heart <small>So genuine, so full, so rare. I don’t take it lightly that it chose me — I feel lucky every day to be loved by you.</small></div>
+      </div>
+    </div>
+
+    <!-- Secret Surprises -->
+    <div class="section">
+      <h3>Secret Surprises 🎁</h3>
+      <div class="tiny" style="margin:0 8px 10px;">
+        Click each button to reveal a surprise message.
+      </div>
+
+      <div class="surprises">
+        <button class="surpriseBtn" data-msg="Surprise #1: A long voice note tonight… with compliments 😌">Surprise #1</button>
+        <button class="surpriseBtn" data-msg="Surprise #2: You pick the movie — I’ll bring the snacks (virtually) 🍿">Surprise #2</button>
+        <button class="surpriseBtn" data-msg="Surprise #3: A ‘10 reasons I’m obsessed with you’ list. ✍️">Surprise #3</button>
+        <button class="surpriseBtn" data-msg="Surprise #4: A date plan for the next time we meet… and it’s cute 😘">Surprise #4</button>
+        <div class="reveal" id="revealBox">🎁</div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="footer">Made with love ❤️ + mehnat by your bor (husband) ❤️</div>
+    </div>
+  </div>
+    </div> 
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <div class="modalTop">
+        <b id="modalTitle">Memory</b>
+        <button class="x" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <img class="modalImg" id="modalImg" alt="memory large" />
     </div>
   </div>
 
-  <div class="success" id="success">
-    <div>
-      <h2>YAYYYY 💘🎉</h2>
-      <p>You just made me the happiest person alive 🥹❤️</p>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const noBtn = document.getElementById("no");
-    const yesBtn = document.getElementById("yes");
-    const actions = document.getElementById("actions");
-    const success = document.getElementById("success");
+    /* ====== QUICK PERSONALIZATION ======
+       Change these two lines:
+    */
+    const HER_NAME = "Jyoti";          
+    const YOUR_NAME = "Debarshi"; 
 
-    function moveNo() {
-      const box = actions.getBoundingClientRect();
-      const btn = noBtn.getBoundingClientRect();
+    // Apply names
+    document.getElementById("herNameInline").textContent = HER_NAME;
+    document.getElementById("yourNameInline").textContent = YOUR_NAME;
 
-      const padding = 6;
-      const maxX = box.width - btn.width - padding;
-      const maxY = box.height - btn.height - padding;
+    // Hearts background
+    const hearts = document.getElementById("hearts");
+    const heartChars = ["❤","💗","💖","💘","💕","💞"];
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      const size = 12 + Math.random()*18;
+      h.style.fontSize = size + "px";
+      h.style.left = (Math.random()*100) + "vw";
+      h.style.bottom = (-30 - Math.random()*40) + "px";
+      h.style.opacity = (0.18 + Math.random()*0.28).toFixed(2);
+      const dur = 7 + Math.random()*8;
+      h.style.animationDuration = dur + "s";
+      hearts.appendChild(h);
+      setTimeout(()=>h.remove(), dur*1000);
+    }
+    setInterval(spawnHeart, 220);
 
-      const x = padding + Math.random() * maxX;
-      const y = padding + Math.random() * maxY;
-
-      noBtn.style.left = x + "px";
-      noBtn.style.top  = y + "px";
+    // Toast helper
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.style.display="none", 1800);
     }
 
-    /* Move on hover */
-    noBtn.addEventListener("mouseover", moveNo);
+    // Yes/No logic
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const afterYes = document.getElementById("afterYes");
+    const tinyStatus = document.getElementById("tinyStatus");
+    const hero = document.getElementById("hero");
+    const btnZone = document.getElementById("btnZone");
 
-    /* Move when user tries to click */
-    noBtn.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      moveNo();
-    });
+    let noAttempts = 0;
+    let noLocked = false;
 
-    /* Mobile tap support */
-    noBtn.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      moveNo();
-    }, { passive: false });
+    function confettiBurst(){
+      // Simple confetti hearts (no libraries)
+      for(let i=0;i<24;i++){
+        const c = document.createElement("div");
+        c.className = "heart";
+        c.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+        c.style.position = "absolute";
+        const rect = hero.getBoundingClientRect();
+        c.style.left = (rect.left + rect.width/2 + (Math.random()*180-90)) + "px";
+        c.style.top  = (rect.top + 120 + (Math.random()*80-40)) + "px";
+        c.style.fontSize = (14 + Math.random()*22) + "px";
+        c.style.opacity = "0.85";
+        c.style.zIndex = "5";
+        c.style.animation = "none";
+        document.body.appendChild(c);
+
+        const dx = (Math.random()*260 - 130);
+        const dy = -(180 + Math.random()*220);
+        const rot = (Math.random()*240 - 120);
+        c.animate([
+          { transform: "translate(0,0) rotate(0deg)", opacity: 0.95 },
+          { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: 1200 + Math.random()*600, easing: "cubic-bezier(.2,.8,.2,1)" });
+
+        setTimeout(()=>c.remove(), 1900);
+      }
+    }
 
     yesBtn.addEventListener("click", () => {
-      success.style.display = "flex";
+      afterYes.style.display = "block";
+  tinyStatus.textContent = "Correct answer ✅";
+  noBtn.disabled = true;
+
+  // Reveal hidden sections
+  const lockedContent = document.getElementById("lockedContent");
+  lockedContent.style.display = "block";
+
+  confettiBurst();
+  showToast("Yay! You said YES 💘");
+
+  setTimeout(() => {
+    lockedContent.scrollIntoView({ behavior: "smooth" });
+  }, 400);
+    });
+
+    // No button “dodge”
+    function moveNoButton(){
+      if(noLocked) return;
+      const zone = btnZone.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+
+      const maxX = zone.width - btn.width;
+      const maxY = Math.max(6, zone.height + 46); // allow a little extra vertical room
+
+      const x = Math.random() * maxX;
+      const y = (Math.random() * maxY) - 10;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transition = "left .12s ease, top .12s ease, transform .12s ease";
+      noBtn.style.transform = "rotate(" + (Math.random()*10-5).toFixed(1) + "deg)";
+    }
+
+    function escalateNo(){
+      noAttempts++;
+      const lines = [
+        "Wait… what? 😭",
+        "Try again. Wrong button 😌",
+        "Nope. Not allowed 🚫",
+        "Be serious 😂",
+        "Okay now you’re just playing 🤨",
+        "TOO LATE! You’re mine forever ♾️"
+      ];
+      tinyStatus.textContent = lines[Math.min(noAttempts, lines.length-1)];
+
+      if(noAttempts >= 6){
+        noLocked = true;
+        noBtn.disabled = true;
+        noBtn.textContent = "TOO LATE 😘";
+        showToast("No is disabled. Destiny decided 💞");
+      }
+    }
+
+    noBtn.addEventListener("mouseenter", () => {
+      moveNoButton();
+      escalateNo();
+    });
+
+    noBtn.addEventListener("click", () => {
+      // If they somehow click it early on
+      if(!noLocked){
+        moveNoButton();
+        escalateNo();
+        showToast("Nice try 😌");
+      }
+    });
+
+    // Envelope open/close
+    const openNoteBtn = document.getElementById("openNoteBtn");
+    const closeNoteBtn = document.getElementById("closeNoteBtn");
+    const note = document.getElementById("note");
+    const flap = document.getElementById("flap");
+
+    function openNote(){
+      flap.style.transform = "rotateX(165deg)";
+      note.style.display = "block";
+      showToast("Secret note opened 💌");
+    }
+    function closeNote(){
+      flap.style.transform = "rotateX(0deg)";
+      note.style.display = "none";
+    }
+    openNoteBtn.addEventListener("click", openNote);
+    closeNoteBtn.addEventListener("click", closeNote);
+    document.getElementById("mail").addEventListener("click", () => {
+      if(note.style.display === "block") closeNote();
+      else openNote();
+    });
+
+    // Memories modal
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClose = document.getElementById("modalClose");
+
+    document.getElementById("memGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".mem");
+      if(!card) return;
+      modalTitle.textContent = card.dataset.title || "Memory";
+      modalImg.src = card.dataset.src;
+      modal.style.display = "grid";
+    });
+    function closeModal(){ modal.style.display = "none"; }
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModal(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    // Surprises
+    const revealBox = document.getElementById("revealBox");
+    document.querySelectorAll(".surpriseBtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const msg = btn.getAttribute("data-msg") || "Surprise!";
+        revealBox.textContent = msg;
+        revealBox.style.display = "block";
+        confettiBurst();
+        showToast("Surprise unlocked 🎁");
+      });
     });
   </script>
-
 </body>
 </html>
-
-
